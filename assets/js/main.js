@@ -527,7 +527,8 @@ document.addEventListener('DOMContentLoaded', async () => {
     document.addEventListener('click', async (e) => {
         const link = e.target.closest('[data-download-id]');
         if (!link || !window.fb || !window.fb.isInitialized()) return;
-        const path = window.location.pathname.replace(/\/?$/, '/');
+        let path = window.location.pathname.replace(/\/?$/, '/');
+        if (/^\/program\/[^/]+\/$/.test(path)) path = '/program-detail/'; // 정적 상세 페이지도 '프로그램 상세'로 집계
         const visitor = {
             region: await getVisitorRegion(),
             device: getDeviceType(),
@@ -835,22 +836,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         pagePosts.forEach(post => {
             const card = document.createElement('div');
             card.className = 'history-item-card glass-panel';
-            card.innerHTML = `
-                <div class="history-img-box">
-                    ${post.image ? `<img src="${post.image}" alt="공연 현장" onerror="window._hImg(this)">` : `
-                    <svg class="history-img-placeholder-svg" viewBox="0 0 24 24">
-                        <path d="M12 3c-4.97 0-9 3.185-9 7.115 0 2.557 1.707 4.8 4.27 6.054-.188.702-.68 2.531-.777 2.893-.118.438.148.433.31.325.127-.085 2.012-1.366 2.805-1.902.443.084.903.13 1.392.13 4.97 0 9-3.186 9-7.115C21 6.185 16.97 3 12 3zm0 13c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/>
-                    </svg>`}
-                </div>
-                <div class="history-text-box">
-                    <div class="history-date-loc">
-                        <span>📅 ${post.date}</span>
-                        <span>📍 ${post.location}</span>
-                    </div>
-                    <h4 class="history-card-title">[${post.program}] ${post.title}</h4>
-                    <p class="history-card-desc">${post.description}</p>
-                </div>
-            `;
+            card.innerHTML = ProgramRender.historyCardInnerHtml(post);
 
             card.addEventListener('click', () => openModal(post));
             historyGrid.appendChild(card);
@@ -1955,21 +1941,11 @@ document.addEventListener('DOMContentLoaded', async () => {
     }
 
     function buildProgramCard(prog) {
-        const container = document.createElement('div');
-        container.className = 'tilt-card-container';
-        const imgSrc = (prog.images && prog.images.length > 0) ? prog.images[0] : 'assets/images/program/program1.jpg';
-        container.innerHTML = `
-            <div class="tilt-card glass-panel js-tilt" style="cursor:pointer;">
-                <img class="card-bg-img" src="${imgSrc}" alt="${escHtml(prog.title)}">
-                <div class="card-pattern-overlay" style="background-color: rgba(138, 43, 226, 0.05);"></div>
-                <div class="card-content">
-                    <span class="card-tag">${escHtml(prog.tag || '')}</span>
-                    <h4 class="card-title">${escHtml(prog.title)}</h4>
-                    <p class="card-desc">${escHtml(prog.shortDesc || '')}</p>
-                </div>
-            </div>`;
+        const tmp = document.createElement('div');
+        tmp.innerHTML = ProgramRender.programCardHtml(prog);
+        const container = tmp.firstElementChild;
         container.addEventListener('click', () => {
-            window.location.href = `/program-detail/?id=${encodeURIComponent(prog.docId || prog.id)}`;
+            window.location.href = container.dataset.href;
         });
         return container;
     }
@@ -2027,8 +2003,9 @@ document.addEventListener('DOMContentLoaded', async () => {
     const detailHeroTitle = document.getElementById('detail-hero-title');
 
     if (detailHeroTitle) {
+        // 정적 상세 페이지(/program/{id}/)는 main 의 data-program-id, 예전 주소(/program-detail/?id=)는 쿼리에서 읽는다
         const params = new URLSearchParams(window.location.search);
-        const programId = params.get('id');
+        const programId = document.getElementById('detail-main')?.dataset.programId || params.get('id');
 
         async function loadProgramDetail() {
             let prog = null;
@@ -2053,7 +2030,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 
             // Update page title & OG meta
             document.title = `인생마술 | ${prog.title}`;
-            const pageUrl = `https://www.lifemagic.art/program-detail/?id=${encodeURIComponent(prog.docId || prog.id)}`;
+            const pageUrl = `https://www.lifemagic.art${ProgramRender.programPath(prog)}`;
             const ogDesc = prog.shortDesc || '인생마술 공연 프로그램 상세 정보';
             document.getElementById('og-url')?.setAttribute('content', pageUrl);
             document.getElementById('og-title')?.setAttribute('content', `인생마술 | ${prog.title}`);
@@ -2104,7 +2081,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 
                 switcherEl.addEventListener('change', () => {
                     if (switcherEl.value) {
-                        window.location.href = `/program-detail/?id=${encodeURIComponent(switcherEl.value)}`;
+                        window.location.href = ProgramRender.programPath({ id: switcherEl.value });
                     }
                 });
             }
@@ -2112,6 +2089,8 @@ document.addEventListener('DOMContentLoaded', async () => {
             // Gallery
             const galSection = document.getElementById('detail-gallery-section');
             const galGrid = document.getElementById('detail-gallery-grid');
+            galGrid.innerHTML = '';
+            galSection.style.display = 'none';
             if (prog.images && prog.images.length > 1) {
                 galSection.style.display = '';
                 prog.images.forEach((src, i) => {
@@ -2125,149 +2104,25 @@ document.addEventListener('DOMContentLoaded', async () => {
 
             // Content blocks (Editor.js format)
             const blockEl = document.getElementById('detail-block-content');
-            if (prog.content && prog.content.blocks && prog.content.blocks.length > 0) {
-                blockEl.innerHTML = renderEditorBlocks(prog.content.blocks);
-            } else if (prog.shortDesc) {
-                blockEl.innerHTML = `<p>${prog.shortDesc}</p>`;
-            } else {
-                blockEl.innerHTML = `<div class="detail-empty-state">공연 소개가 준비 중입니다.</div>`;
-            }
+            blockEl.innerHTML = ProgramRender.programContentHtml(prog);
 
             // Timetable
             const ttSection = document.getElementById('detail-timetable-section');
             const ttEl = document.getElementById('detail-timetable');
+            ttEl.innerHTML = '';
+            ttSection.style.display = 'none';
             if (prog.timetable && prog.timetable.length > 0) {
                 ttSection.style.display = '';
                 prog.timetable.forEach(row => {
                     const r = document.createElement('div');
                     r.className = 'detail-timetable-row';
-                    r.innerHTML = `
-                        <div class="detail-timetable-time">${row.time}</div>
-                        <div class="detail-timetable-dot"></div>
-                        <div class="detail-timetable-label">${row.label}</div>`;
+                    r.innerHTML = ProgramRender.timetableRowHtml(row);
                     ttEl.appendChild(r);
                 });
             }
 
             // Recent history for this program
             renderDetailHistory(prog.title);
-        }
-
-        // 에디터에 마크다운을 붙여넣으면 줄마다 문단 블록으로 저장되므로('## 제목', '- 항목' 등이 글자 그대로 남음)
-        // 연속된 문단 블록의 줄들을 모아 마크다운으로 해석한다. 제목·표·이미지 블록은 그대로 출력.
-        function renderEditorBlocks(blocks) {
-            const out = [];
-            let mdLines = [];
-            const flushMarkdown = () => {
-                if (mdLines.length) out.push(renderMarkdownLines(mdLines));
-                mdLines = [];
-            };
-
-            blocks.forEach(block => {
-                if (block.type === 'paragraph') {
-                    mdLines.push(...String(block.data.text || '').split(/<br\s*\/?>/i));
-                    return;
-                }
-                flushMarkdown();
-                out.push(renderStructuredBlock(block));
-            });
-            flushMarkdown();
-            return out.join('');
-        }
-
-        // 굵게/기울임/코드/링크 (Editor.js 가 저장한 <b>, <i>, <a> 등 HTML 은 그대로 둔다)
-        function renderInlineMarkdown(text) {
-            return text
-                .replace(/`([^`]+)`/g, '<code>$1</code>')
-                .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
-                .replace(/__(.+?)__/g, '<strong>$1</strong>')
-                .replace(/(^|[^*\w])\*(?!\s)([^*]+?)\*(?!\*)/g, '$1<em>$2</em>')
-                .replace(/\[([^\]]+)\]\(((?:https?:\/\/|\/)[^\s)]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>');
-        }
-
-        function renderMarkdownLines(lines) {
-            const html = [];
-            let list = null; // { tag: 'ul' | 'ol', items: [] }
-            let table = null; // rows (string[][])
-
-            const flushList = () => {
-                if (list) html.push(`<${list.tag}>${list.items.map(i => `<li>${i}</li>`).join('')}</${list.tag}>`);
-                list = null;
-            };
-            const flushTable = () => {
-                if (table) {
-                    const [head, ...body] = table;
-                    html.push('<table><tr>' + head.map(c => `<th>${renderInlineMarkdown(c)}</th>`).join('') + '</tr>'
-                        + body.map(r => '<tr>' + r.map(c => `<td>${renderInlineMarkdown(c)}</td>`).join('') + '</tr>').join('')
-                        + '</table>');
-                }
-                table = null;
-            };
-            const flushAll = () => { flushList(); flushTable(); };
-
-            lines.forEach(raw => {
-                const line = raw.replace(/&nbsp;/g, ' ').trim();
-                if (!line) return;
-                let m;
-
-                // 표: | a | b |  (구분선 |---|---| 은 건너뜀)
-                if (/^\|.*\|$/.test(line)) {
-                    flushList();
-                    if (/^\|[\s:|-]+\|$/.test(line)) return;
-                    table = table || [];
-                    table.push(line.slice(1, -1).split('|').map(c => c.trim()));
-                    return;
-                }
-                flushTable();
-
-                if ((m = line.match(/^[-*•]\s+(.*)$/))) {
-                    if (!list || list.tag !== 'ul') { flushList(); list = { tag: 'ul', items: [] }; }
-                    list.items.push(renderInlineMarkdown(m[1]));
-                    return;
-                }
-                if ((m = line.match(/^\d+[.)]\s+(.*)$/))) {
-                    if (!list || list.tag !== 'ol') { flushList(); list = { tag: 'ol', items: [] }; }
-                    list.items.push(renderInlineMarkdown(m[1]));
-                    return;
-                }
-                flushList();
-
-                if ((m = line.match(/^(#{1,4})\s+(.*)$/))) {
-                    // 페이지 제목이 h1 이므로 # 과 ## 모두 h2 로 표시
-                    const lvl = Math.max(2, m[1].length);
-                    html.push(`<h${lvl}>${renderInlineMarkdown(m[2])}</h${lvl}>`);
-                } else if (/^(-{3,}|\*{3,}|_{3,})$/.test(line)) {
-                    html.push('<hr>');
-                } else if ((m = line.match(/^(?:&gt;|>)\s?(.*)$/))) {
-                    html.push(`<blockquote>${renderInlineMarkdown(m[1])}</blockquote>`);
-                } else {
-                    html.push(`<p>${renderInlineMarkdown(line)}</p>`);
-                }
-            });
-            flushAll();
-            return html.join('');
-        }
-
-        function renderStructuredBlock(block) {
-            if (block.type === 'header') {
-                const lvl = block.data.level || 2;
-                return `<h${lvl}>${renderInlineMarkdown(block.data.text || '')}</h${lvl}>`;
-            }
-            if (block.type === 'table') {
-                const rows = block.data.content || [];
-                const hasHead = block.data.withHeadings;
-                let html = '<table>';
-                rows.forEach((row, ri) => {
-                    const tag = (hasHead && ri === 0) ? 'th' : 'td';
-                    html += '<tr>' + row.map(cell => `<${tag}>${cell}</${tag}>`).join('') + '</tr>';
-                });
-                html += '</table>';
-                return html;
-            }
-            if (block.type === 'image') {
-                return `<img src="${block.data.file?.url || block.data.url || ''}" alt="${block.data.caption || ''}">`;
-            }
-            return '';
         }
 
         async function renderDetailHistory(programTitle) {
@@ -2278,9 +2133,8 @@ document.addEventListener('DOMContentLoaded', async () => {
             // (예: '<무지개 빛 마술> LED매직쇼' ↔ 'LED매직쇼 <무지개 빛 마술>').
             // 부제(<…>, (…))와 공백을 뺀 공연 이름으로 비교한다.
             // program+date 복합 색인 없이 동작하도록 전체를 날짜순으로 받아 여기서 거른다.
-            const showName = (t) => String(t || '').replace(/<[^>]*>|\([^)]*\)/g, '').replace(/\s+/g, '');
-            const target = showName(programTitle);
-            const isMatch = (p) => !p.hidden && showName(p.program) === target;
+            const target = ProgramRender.showName(programTitle);
+            const isMatch = (p) => !p.hidden && ProgramRender.showName(p.program) === target;
             const HISTORY_LIMIT = 12;
 
             let posts = null;
@@ -2298,6 +2152,10 @@ document.addEventListener('DOMContentLoaded', async () => {
                     .slice(0, HISTORY_LIMIT);
             }
 
+            // 정적 페이지가 이미 같은 카드를 그려 두었다면 다시 그리지 않는다 (이미지 깜빡임 방지)
+            const sig = posts.map(p => p.id).join(',');
+            if (sig && grid.dataset.historyIds === sig) { initHistorySlider(grid); return; }
+            grid.dataset.historyIds = sig;
             grid.innerHTML = '';
             if (posts.length === 0) {
                 grid.innerHTML = `<div class="detail-empty-state">이 공연의 등록된 공연 기록이 아직 없습니다.</div>`;
@@ -2306,13 +2164,7 @@ document.addEventListener('DOMContentLoaded', async () => {
             posts.forEach(post => {
                 const card = document.createElement('div');
                 card.className = 'detail-history-card';
-                card.innerHTML = `
-                    <div class="detail-history-thumb"><div class="detail-history-thumb-placeholder">✦</div></div>
-                    <div class="detail-history-body">
-                        <div class="detail-history-date">${escHtml(post.date)}</div>
-                        <div class="detail-history-title">${escHtml(post.title)}</div>
-                        <div class="detail-history-loc">📍 ${escHtml(post.location)}</div>
-                    </div>`;
+                card.innerHTML = ProgramRender.detailHistoryCardInnerHtml(post, false);
                 // 이미지가 있으면 placeholder 를 교체하고, 로드 실패 시 placeholder 를 유지
                 if (post.image) {
                     const img = document.createElement('img');

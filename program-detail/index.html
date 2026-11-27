@@ -4,8 +4,18 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- 이 파일은 scripts/build-static.js 가 scripts/templates/program-detail.html 로 만든다. 직접 고치지 말 것. -->
     <title>인생마술 | 프로그램 상세</title>
     <meta name="description" content="인생마술 공연 프로그램 상세 정보">
+    <meta name="robots" content="noindex, follow">
+    <script>
+        // 정적 페이지가 있는 프로그램은 새 주소로 이동, 아직 빌드되지 않은 새 프로그램은 이 페이지에서 JS로 표시
+        (function () {
+            var built = ["bubble-experience","family-magic-festival","hello-stranger","magic-balloon-show","magicians-room","snow-sand-magic-show","delivered-show","led-magic-show","magic-lecture","magicians-room-christmas","shining-magic-christmas","career-lecture","magic-bubble-show","magic-santa-gift-bag","equipment-rental","magic-bubble-balloon-show","white-magic-christmas","59VekGMWbJyFPSpHXabk"];
+            var id = new URLSearchParams(location.search).get('id');
+            if (id && built.indexOf(id) !== -1) location.replace('/program/' + encodeURIComponent(id) + '/' + location.hash);
+        })();
+    </script>
     <meta property="og:type" content="website">
     <meta property="og:url" id="og-url" content="https://www.lifemagic.art/program-detail/">
     <meta property="og:title" id="og-title" content="인생마술 | 프로그램 상세">
@@ -29,7 +39,7 @@
 
         <!-- Hero Section (image only, no title) -->
         <div class="detail-hero" id="detail-hero">
-            <img class="detail-hero-img" id="detail-hero-img" src="/assets/images/program1.jpg" alt="">
+            <img class="detail-hero-img" id="detail-hero-img" src="/assets/images/program/program1-1.jpg" alt="">
             <div class="detail-hero-overlay"></div>
             <a href="/program/" class="detail-back-btn">
                 <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>
@@ -118,6 +128,7 @@
     <script src="/assets/js/firebase-config.js"></script>
     <script src="/assets/js/firebase.js"></script>
     <!-- Global Javascript -->
+    <script src="/assets/js/program-render.js"></script>
     <script src="/assets/js/main.js"></script>
     <!-- Naver Analytics -->
     <script type="text/javascript" src="//wcs.pstatic.net/wcslog.js"></script>

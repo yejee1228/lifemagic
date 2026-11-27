@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- 이 파일은 scripts/build-static.js 가 scripts/templates/program-detail.html 로 만든다. 직접 고치지 말 것. -->
+    <title>{{TITLE}}</title>
+    <meta name="description" content="{{DESC}}">
+{{HEAD_EXTRA}}
+    <meta property="og:type" content="website">
+    <meta property="og:url" id="og-url" content="{{URL}}">
+    <meta property="og:title" id="og-title" content="{{TITLE}}">
+    <meta property="og:description" id="og-desc" content="{{DESC}}">
+    <meta property="og:image" content="{{OG_IMAGE}}">
+    <meta property="og:site_name" content="인생마술">
+    <meta name="twitter:card" content="summary">
+    <link rel="canonical" id="canonical" href="{{URL}}">
+    <link rel="icon" type="image/png" href="/assets/images/favicon.png">
+    <link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png">
+    <meta name="apple-mobile-web-app-title" content="인생마술">
+    <link rel="stylesheet" href="/assets/css/style.css">
+</head>
+
+<body>
+    <!-- INTEGRATED HEADER NAV -->
+    <header></header>
+
+    <!-- PROGRAM DETAIL PAGE -->
+    <main class="detail-page" id="detail-main"{{MAIN_ATTR}}>
+
+        <!-- Hero Section (image only, no title) -->
+        <div class="detail-hero" id="detail-hero">
+            <img class="detail-hero-img" id="detail-hero-img" src="{{HERO_IMG}}" alt="{{HERO_ALT}}">
+            <div class="detail-hero-overlay"></div>
+            <a href="/program/" class="detail-back-btn">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>
+                프로그램 목록으로
+            </a>
+        </div>
+
+        <!-- Content Area -->
+        <div class="detail-content-wrap">
+
+            <!-- Title Row: left = tag + title, right = program switcher -->
+            <div class="detail-title-row">
+                <div class="detail-title-left">
+                    <span class="detail-hero-tag" id="detail-hero-tag">{{TAG}}</span>
+                    <h1 class="detail-hero-title" id="detail-hero-title">{{H1}}</h1>
+                </div>
+                <div class="detail-title-right">
+                    <label class="detail-switcher-label">다른 프로그램 보기</label>
+                    <select id="detail-prog-switch" class="detail-prog-switcher">
+                        <option value="">— 프로그램 선택 —</option>{{SWITCHER_OPTIONS}}
+                    </select>
+                </div>
+            </div>
+
+            <!-- Gallery Section -->
+            <section class="detail-gallery-section" id="detail-gallery-section"{{GALLERY_STYLE}}>
+                <h2 class="detail-section-label">공연 갤러리</h2>
+                <div class="detail-gallery-grid" id="detail-gallery-grid">{{GALLERY_ITEMS}}</div>
+            </section>
+
+            <!-- Description Section -->
+            <section class="detail-desc-section">
+                <h2 class="detail-section-label">공연 소개</h2>
+                <div class="detail-block-content" id="detail-block-content">{{CONTENT}}</div>
+            </section>
+
+            <!-- Timetable Section -->
+            <section class="detail-timetable-section" id="detail-timetable-section"{{TT_STYLE}}>
+                <h2 class="detail-section-label">타임테이블</h2>
+                <div class="detail-timetable" id="detail-timetable">{{TT_ROWS}}</div>
+            </section>
+
+            <!-- Recent History Section -->
+            <section class="detail-history-section">
+                <h2 class="detail-section-label">
+                    이 공연의 최근 실적
+                    <span class="detail-history-nav" id="detail-history-nav" hidden>
+                        <button type="button" class="detail-history-arrow" id="detail-history-prev" aria-label="이전 실적">
+                            <svg viewBox="0 0 24 24"><path d="M15.41 7.41 14 6l-6 6 6 6 1.41-1.41L10.83 12z"/></svg>
+                        </button>
+                        <button type="button" class="detail-history-arrow" id="detail-history-next" aria-label="다음 실적">
+                            <svg viewBox="0 0 24 24"><path d="M10 6 8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></svg>
+                        </button>
+                    </span>
+                </h2>
+                <!-- 한 줄 가로 슬라이드 (터치 스와이프 / 화살표) -->
+                <div class="detail-history-grid" id="detail-history-grid"{{HISTORY_ATTR}}>{{HISTORY_CARDS}}</div>
+            </section>
+
+            <!-- CTA Section -->
+            <div class="detail-cta-section">
+                <p>이 공연에 관심이 있으신가요? 지금 바로 문의해 보세요!</p>
+                <a href="{{INQUIRY_HREF}}" id="detail-inquiry-btn" class="btn-gold" style="font-size:1.05rem; padding:14px 40px;">공연 문의하기</a>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Image Lightbox -->
+    <div class="detail-lightbox" id="detail-lightbox">
+        <button class="detail-lightbox-close" id="detail-lightbox-close">&times;</button>
+        <img src="" alt="확대 이미지" id="detail-lightbox-img">
+    </div>
+
+    <!-- INTEGRATED FOOTER -->
+    <footer></footer>
+
+    <!-- Firebase SDK Compat -->
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-auth-compat.js"></script>
+    <script src="/assets/js/firebase-config.js"></script>
+    <script src="/assets/js/firebase.js"></script>
+    <!-- Global Javascript -->
+    <script src="/assets/js/program-render.js"></script>
+    <script src="/assets/js/main.js"></script>
+    <!-- Naver Analytics -->
+    <script type="text/javascript" src="//wcs.pstatic.net/wcslog.js"></script>
+    <script type="text/javascript">
+        if (!wcs_add) var wcs_add = {};
+        wcs_add["wa"] = "250747e68bb3700";
+        if (window.wcs) {
+            wcs_do();
+        }
+    </script>
+</body>
+
+</html>

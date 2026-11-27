@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- 이 파일은 scripts/build-static.js 가 scripts/templates/program-detail.html 로 만든다. 직접 고치지 말 것. -->
+    <title>인생마술 | 장비 렌탈</title>
+    <meta name="description" content="팝콘 기계 렌탈 서비스 및 네행사를 더 즐겁게 만드는 파티 아이템! 공연과 함께 팝콘기계와 포토부스를 합리적으로 렌탈하실 수 있습니다.컷 포토부스 대여 서비스">
+
+    <meta property="og:type" content="website">
+    <meta property="og:url" id="og-url" content="https://www.lifemagic.art/program/equipment-rental/">
+    <meta property="og:title" id="og-title" content="인생마술 | 장비 렌탈">
+    <meta property="og:description" id="og-desc" content="팝콘 기계 렌탈 서비스 및 네행사를 더 즐겁게 만드는 파티 아이템! 공연과 함께 팝콘기계와 포토부스를 합리적으로 렌탈하실 수 있습니다.컷 포토부스 대여 서비스">
+    <meta property="og:image" content="https://www.lifemagic.art/assets/images/program/program5-4.jpg">
+    <meta property="og:site_name" content="인생마술">
+    <meta name="twitter:card" content="summary">
+    <link rel="canonical" id="canonical" href="https://www.lifemagic.art/program/equipment-rental/">
+    <link rel="icon" type="image/png" href="/assets/images/favicon.png">
+    <link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png">
+    <meta name="apple-mobile-web-app-title" content="인생마술">
+    <link rel="stylesheet" href="/assets/css/style.css">
+</head>
+
+<body>
+    <!-- INTEGRATED HEADER NAV -->
+    <header></header>
+
+    <!-- PROGRAM DETAIL PAGE -->
+    <main class="detail-page" id="detail-main" data-program-id="equipment-rental">
+
+        <!-- Hero Section (image only, no title) -->
+        <div class="detail-hero" id="detail-hero">
+            <img class="detail-hero-img" id="detail-hero-img" src="/assets/images/program/program5-4.jpg" alt="장비 렌탈">
+            <div class="detail-hero-overlay"></div>
+            <a href="/program/" class="detail-back-btn">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>
+                프로그램 목록으로
+            </a>
+        </div>
+
+        <!-- Content Area -->
+        <div class="detail-content-wrap">
+
+            <!-- Title Row: left = tag + title, right = program switcher -->
+            <div class="detail-title-row">
+                <div class="detail-title-left">
+                    <span class="detail-hero-tag" id="detail-hero-tag">Rental Service</span>
+                    <h1 class="detail-hero-title" id="detail-hero-title">장비 렌탈</h1>
+                </div>
+                <div class="detail-title-right">
+                    <label class="detail-switcher-label">다른 프로그램 보기</label>
+                    <select id="detail-prog-switch" class="detail-prog-switcher">
+                        <option value="">— 프로그램 선택 —</option>
+                        <optgroup label="어린이">
+                            <option value="magic-balloon-show">매직벌룬쇼 &lt;풍선 가득, 신기함 가득&gt;</option>
+                            <option value="led-magic-show">LED매직쇼 &lt;무지개 빛 마술&gt;</option>
+                            <option value="magic-bubble-show">매직버블쇼 &lt;버블비 버블부&gt;</option>
+                            <option value="magic-bubble-balloon-show">매직버블벌룬쇼 &lt;BB 매직 콘서트&gt;</option>
+                            <option value="59VekGMWbJyFPSpHXabk">디지털교육마술 &lt;제리 아저씨의 디지털 마법상자&gt;</option>
+                        </optgroup>
+                        <optgroup label="크리스마스">
+                            <option value="snow-sand-magic-show">스노우 샌드매직쇼 &lt;하얀 눈의 선물&gt;</option>
+                            <option value="shining-magic-christmas">크리스마스 LED매직쇼 &lt;빛나는 매직 크리스마스&gt;</option>
+                            <option value="magic-santa-gift-bag">크리스마스 매직벌룬쇼 &lt;매직산타의 선물가방&gt;</option>
+                            <option value="white-magic-christmas">스토리매직쇼 &lt;제리아저씨의 화이트 매직 크리스마스&gt;</option>
+                        </optgroup>
+                        <optgroup label="극장">
+                            <option value="magicians-room">빛과 그림자, LED 마술쇼 &lt;반짝반짝 빛나는 마술사의 방&gt;</option>
+                            <option value="magicians-room-christmas">신비한 샌드매직쇼 &lt;사라진 모래상자&gt;</option>
+                        </optgroup>
+                        <optgroup label="행사">
+                            <option value="hello-stranger">안녕, 낯선이 (Hello Stranger)</option>
+                            <option value="delivered-show">당신에게로 온 편지 (Hello Postman)</option>
+                        </optgroup>
+                        <optgroup label="기업">
+                            <option value="family-magic-festival">패밀리 매직 페스티벌</option>
+                        </optgroup>
+                        <optgroup label="부가">
+                            <option value="bubble-experience">버블 체험</option>
+                            <option value="magic-lecture">마술 강의</option>
+                            <option value="career-lecture">직업 강의</option>
+                            <option value="equipment-rental" selected>장비 렌탈</option>
+                        </optgroup>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Gallery Section -->
+            <section class="detail-gallery-section" id="detail-gallery-section">
+                <h2 class="detail-section-label">공연 갤러리</h2>
+                <div class="detail-gallery-grid" id="detail-gallery-grid"><div class="detail-gallery-item"><img src="/assets/images/program/program5-4.jpg" alt="공연 이미지 1"></div><div class="detail-gallery-item"><img src="/assets/images/generated/1f3e19ee841a6eeb.jpg" alt="공연 이미지 2"></div></div>
+            </section>
+
+            <!-- Description Section -->
+            <section class="detail-desc-section">
+                <h2 class="detail-section-label">공연 소개</h2>
+                <div class="detail-block-content" id="detail-block-content"><h2>프로그램 소개</h2><p>마술 공연뿐 아니라 행사 전체가 더 즐거워지도록, 공연과 함께 팝콘기계와 포토부스를 렌탈해 드립니다. 공연과 함께 렌탈하시면 시중보다 훨씬 합리적으로 진행하실 수 있습니다.</p><h2>렌탈 항목</h2><ul><li><strong>팝콘기계</strong>: 대형 팝콘기계 (100명 기준 1대)</li><li><strong>포토부스</strong>: 오늘을 추억할 수 있는 이동형 포토부스 (100명 기준)</li></ul><h2>안내</h2><ul><li>공연 없이 단독 렌탈도 가능합니다.</li><li>진행요원이 필요하신지 문의 시 알려주세요.</li><li>금액은 인원과 조건에 따라 달라지니 문의해 주세요.</li></ul></div>
+            </section>
+
+            <!-- Timetable Section -->
+            <section class="detail-timetable-section" id="detail-timetable-section" style="display:none;">
+                <h2 class="detail-section-label">타임테이블</h2>
+                <div class="detail-timetable" id="detail-timetable"></div>
+            </section>
+
+            <!-- Recent History Section -->
+            <section class="detail-history-section">
+                <h2 class="detail-section-label">
+                    이 공연의 최근 실적
+                    <span class="detail-history-nav" id="detail-history-nav" hidden>
+                        <button type="button" class="detail-history-arrow" id="detail-history-prev" aria-label="이전 실적">
+                            <svg viewBox="0 0 24 24"><path d="M15.41 7.41 14 6l-6 6 6 6 1.41-1.41L10.83 12z"/></svg>
+                        </button>
+                        <button type="button" class="detail-history-arrow" id="detail-history-next" aria-label="다음 실적">
+                            <svg viewBox="0 0 24 24"><path d="M10 6 8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></svg>
+                        </button>
+                    </span>
+                </h2>
+                <!-- 한 줄 가로 슬라이드 (터치 스와이프 / 화살표) -->
+                <div class="detail-history-grid" id="detail-history-grid" data-history-ids="1785593366009,1785593300286">
+                <div class="detail-history-card">
+                    <div class="detail-history-thumb"><img alt="" src="/assets/images/generated/4aec7c7624d95d93.jpg" onerror="this.parentNode.innerHTML='&lt;div class=&quot;detail-history-thumb-placeholder&quot;&gt;✦&lt;/div&gt;'"></div>
+                    <div class="detail-history-body">
+                        <div class="detail-history-date">2026-01-08</div>
+                        <div class="detail-history-title">팝콘기계 대여</div>
+                        <div class="detail-history-loc">📍 남양주 별빛유치원</div>
+                    </div></div>
+                <div class="detail-history-card">
+                    <div class="detail-history-thumb"><img alt="" src="/assets/images/generated/750b72370a480488.jpg" onerror="this.parentNode.innerHTML='&lt;div class=&quot;detail-history-thumb-placeholder&quot;&gt;✦&lt;/div&gt;'"></div>
+                    <div class="detail-history-body">
+                        <div class="detail-history-date">2026-01-08</div>
+                        <div class="detail-history-title">포토부스 대여</div>
+                        <div class="detail-history-loc">📍 남양주 별빛유치원</div>
+                    </div></div>
+            </div>
+            </section>
+
+            <!-- CTA Section -->
+            <div class="detail-cta-section">
+                <p>이 공연에 관심이 있으신가요? 지금 바로 문의해 보세요!</p>
+                <a href="/inquiry/?program=%EC%9E%A5%EB%B9%84%20%EB%A0%8C%ED%83%88" id="detail-inquiry-btn" class="btn-gold" style="font-size:1.05rem; padding:14px 40px;">공연 문의하기</a>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Image Lightbox -->
+    <div class="detail-lightbox" id="detail-lightbox">
+        <button class="detail-lightbox-close" id="detail-lightbox-close">&times;</button>
+        <img src="" alt="확대 이미지" id="detail-lightbox-img">
+    </div>
+
+    <!-- INTEGRATED FOOTER -->
+    <footer></footer>
+
+    <!-- Firebase SDK Compat -->
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-auth-compat.js"></script>
+    <script src="/assets/js/firebase-config.js"></script>
+    <script src="/assets/js/firebase.js"></script>
+    <!-- Global Javascript -->
+    <script src="/assets/js/program-render.js"></script>
+    <script src="/assets/js/main.js"></script>
+    <!-- Naver Analytics -->
+    <script type="text/javascript" src="//wcs.pstatic.net/wcslog.js"></script>
+    <script type="text/javascript">
+        if (!wcs_add) var wcs_add = {};
+        wcs_add["wa"] = "250747e68bb3700";
+        if (window.wcs) {
+            wcs_do();
+        }
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- 이 파일은 scripts/build-static.js 가 scripts/templates/program-detail.html 로 만든다. 직접 고치지 말 것. -->
+    <title>인생마술 | 매직버블쇼 &lt;버블비 버블부&gt;</title>
+    <meta name="description" content="손과 로프로 만드는 비눗방울 퍼포먼스부터 큰 비눗방울 속에 들어가 보는 체험, 수백 개의 비눗방울이 공간을 채우는 엔딩까지! 마술과 버블이 만난 참여형 공연입니다.">
+
+    <meta property="og:type" content="website">
+    <meta property="og:url" id="og-url" content="https://www.lifemagic.art/program/magic-bubble-show/">
+    <meta property="og:title" id="og-title" content="인생마술 | 매직버블쇼 &lt;버블비 버블부&gt;">
+    <meta property="og:description" id="og-desc" content="손과 로프로 만드는 비눗방울 퍼포먼스부터 큰 비눗방울 속에 들어가 보는 체험, 수백 개의 비눗방울이 공간을 채우는 엔딩까지! 마술과 버블이 만난 참여형 공연입니다.">
+    <meta property="og:image" content="https://www.lifemagic.art/assets/images/program/program1-3.jpg">
+    <meta property="og:site_name" content="인생마술">
+    <meta name="twitter:card" content="summary">
+    <link rel="canonical" id="canonical" href="https://www.lifemagic.art/program/magic-bubble-show/">
+    <link rel="icon" type="image/png" href="/assets/images/favicon.png">
+    <link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png">
+    <meta name="apple-mobile-web-app-title" content="인생마술">
+    <link rel="stylesheet" href="/assets/css/style.css">
+</head>
+
+<body>
+    <!-- INTEGRATED HEADER NAV -->
+    <header></header>
+
+    <!-- PROGRAM DETAIL PAGE -->
+    <main class="detail-page" id="detail-main" data-program-id="magic-bubble-show">
+
+        <!-- Hero Section (image only, no title) -->
+        <div class="detail-hero" id="detail-hero">
+            <img class="detail-hero-img" id="detail-hero-img" src="/assets/images/program/program1-3.jpg" alt="매직버블쇼 &lt;버블비 버블부&gt;">
+            <div class="detail-hero-overlay"></div>
+            <a href="/program/" class="detail-back-btn">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>
+                프로그램 목록으로
+            </a>
+        </div>
+
+        <!-- Content Area -->
+        <div class="detail-content-wrap">
+
+            <!-- Title Row: left = tag + title, right = program switcher -->
+            <div class="detail-title-row">
+                <div class="detail-title-left">
+                    <span class="detail-hero-tag" id="detail-hero-tag">Bubble &amp; Magic</span>
+                    <h1 class="detail-hero-title" id="detail-hero-title">매직버블쇼 &lt;버블비 버블부&gt;</h1>
+                </div>
+                <div class="detail-title-right">
+                    <label class="detail-switcher-label">다른 프로그램 보기</label>
+                    <select id="detail-prog-switch" class="detail-prog-switcher">
+                        <option value="">— 프로그램 선택 —</option>
+                        <optgroup label="어린이">
+                            <option value="magic-balloon-show">매직벌룬쇼 &lt;풍선 가득, 신기함 가득&gt;</option>
+                            <option value="led-magic-show">LED매직쇼 &lt;무지개 빛 마술&gt;</option>
+                            <option value="magic-bubble-show" selected>매직버블쇼 &lt;버블비 버블부&gt;</option>
+                            <option value="magic-bubble-balloon-show">매직버블벌룬쇼 &lt;BB 매직 콘서트&gt;</option>
+                            <option value="59VekGMWbJyFPSpHXabk">디지털교육마술 &lt;제리 아저씨의 디지털 마법상자&gt;</option>
+                        </optgroup>
+                        <optgroup label="크리스마스">
+                            <option value="snow-sand-magic-show">스노우 샌드매직쇼 &lt;하얀 눈의 선물&gt;</option>
+                            <option value="shining-magic-christmas">크리스마스 LED매직쇼 &lt;빛나는 매직 크리스마스&gt;</option>
+                            <option value="magic-santa-gift-bag">크리스마스 매직벌룬쇼 &lt;매직산타의 선물가방&gt;</option>
+                            <option value="white-magic-christmas">스토리매직쇼 &lt;제리아저씨의 화이트 매직 크리스마스&gt;</option>
+                        </optgroup>
+                        <optgroup label="극장">
+                            <option value="magicians-room">빛과 그림자, LED 마술쇼 &lt;반짝반짝 빛나는 마술사의 방&gt;</option>
+                            <option value="magicians-room-christmas">신비한 샌드매직쇼 &lt;사라진 모래상자&gt;</option>
+                        </optgroup>
+                        <optgroup label="행사">
+                            <option value="hello-stranger">안녕, 낯선이 (Hello Stranger)</option>
+                            <option value="delivered-show">당신에게로 온 편지 (Hello Postman)</option>
+                        </optgroup>
+                        <optgroup label="기업">
+                            <option value="family-magic-festival">패밀리 매직 페스티벌</option>
+                        </optgroup>
+                        <optgroup label="부가">
+                            <option value="bubble-experience">버블 체험</option>
+                            <option value="magic-lecture">마술 강의</option>
+                            <option value="career-lecture">직업 강의</option>
+                            <option value="equipment-rental">장비 렌탈</option>
+                        </optgroup>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Gallery Section -->
+            <section class="detail-gallery-section" id="detail-gallery-section" style="display:none;">
+                <h2 class="detail-section-label">공연 갤러리</h2>
+                <div class="detail-gallery-grid" id="detail-gallery-grid"></div>
+            </section>
+
+            <!-- Description Section -->
+            <section class="detail-desc-section">
+                <h2 class="detail-section-label">공연 소개</h2>
+                <div class="detail-block-content" id="detail-block-content"><h2>공연 소개</h2><p>마술공연에 버블쇼가 결합된 공연입니다. 손이나 로프 등 여러 가지 도구로 비눗방울을 자유자재로 만듭니다. 작고 수많은 비눗방울부터 어린이들이 직접 들어갈 수 있는 큰 비눗방울까지, 다 같이 즐길 수 있는 놀이터가 됩니다.</p><h2>공연 하이라이트</h2><ul><li><strong>핸드버블</strong>: 도구 없이 오직 손만으로 크고 작은 비눗방울을 만들어요.</li><li><strong>로프버블</strong>: 다양한 로프로 비눗방울을 가득 만들어요. 로프 종류에 따라 비눗방울 모양이 달라집니다.</li><li><strong>버블체험</strong>: 관객이 큰 비눗방울 안에 들어가 보거나, 거품 비눗방울 머리띠를 만들어 보는 등 직접 체험하는 시간이에요.</li><li><strong>엔딩버블</strong>: 체험하지 못한 친구들까지 모두 함께! 수백 개의 비눗방울이 온 공간을 가득 채웁니다.</li></ul><h2>공연 정보</h2><ul><li><strong>러닝타임</strong>: 30~45분 (버전마다 다름)</li><li><strong>무대 세트</strong>: 무대막, 사이드막 2개, 대형 에어바운스 2개, 플로어조명 3대, 음향장비, 마술도구 세트, 버블공연 세트 등</li></ul><h2>함께하면 좋은 프로그램</h2><ul><li><strong>버블 체험</strong>: 공연 후 아이들이 직접 비눗방울을 만들어 보는 체험존 운영</li></ul><p><strong>타임테이블</strong></p><table><tr><th>시간</th><th>내용</th></tr><tr><td>STEP 1</td><td>오프닝 마술 — 긴장을 풀어주는 마술과 비둘기, 지팡이, 손수건을 이용한 클래식 마술</td></tr><tr><td>STEP 2</td><td>의심 제로 마술 — 관객이 생각하던 마술의 비밀에 반전을 주는 마술</td></tr><tr><td>STEP 3</td><td>팔러 매직 — 무대에 관객을 불러 함께하는 웃음 가득한 마술</td></tr><tr><td>STEP 4</td><td>핸드버블 — 손으로 만드는 크고 작은 비눗방울</td></tr><tr><td>STEP 5</td><td>로프버블 — 다양한 로프로 만드는 비눗방울</td></tr><tr><td>STEP 6</td><td>버블체험 — 큰 비눗방울에 들어가거나 거품 비눗방울을 만져보는 시간</td></tr><tr><td>STEP 7</td><td>엔딩버블 — 수백 개의 비눗방울이 온 공간을 채우는 버블쇼</td></tr></table></div>
+            </section>
+
+            <!-- Timetable Section -->
+            <section class="detail-timetable-section" id="detail-timetable-section" style="display:none;">
+                <h2 class="detail-section-label">타임테이블</h2>
+                <div class="detail-timetable" id="detail-timetable"></div>
+            </section>
+
+            <!-- Recent History Section -->
+            <section class="detail-history-section">
+                <h2 class="detail-section-label">
+                    이 공연의 최근 실적
+                    <span class="detail-history-nav" id="detail-history-nav" hidden>
+                        <button type="button" class="detail-history-arrow" id="detail-history-prev" aria-label="이전 실적">
+                            <svg viewBox="0 0 24 24"><path d="M15.41 7.41 14 6l-6 6 6 6 1.41-1.41L10.83 12z"/></svg>
+                        </button>
+                        <button type="button" class="detail-history-arrow" id="detail-history-next" aria-label="다음 실적">
+                            <svg viewBox="0 0 24 24"><path d="M10 6 8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></svg>
+                        </button>
+                    </span>
+                </h2>
+                <!-- 한 줄 가로 슬라이드 (터치 스와이프 / 화살표) -->
+                <div class="detail-history-grid" id="detail-history-grid" data-history-ids="1795656840433,1795656998019,1785594111050">
+                <div class="detail-history-card">
+                    <div class="detail-history-thumb"><img alt="" src="/assets/images/generated/beef68e11c54257a.jpg" onerror="this.parentNode.innerHTML='&lt;div class=&quot;detail-history-thumb-placeholder&quot;&gt;✦&lt;/div&gt;'"></div>
+                    <div class="detail-history-body">
+                        <div class="detail-history-date">2026-11-14</div>
+                        <div class="detail-history-title">청담르엘아파트 입주민 행사 2회차 공연 | 신비로운 매직버블쇼</div>
+                        <div class="detail-history-loc">📍 청담르엘아파트</div>
+                    </div></div>
+                <div class="detail-history-card">
+                    <div class="detail-history-thumb"><img alt="" src="/assets/images/generated/8974cbef5d377d36.jpg" onerror="this.parentNode.innerHTML='&lt;div class=&quot;detail-history-thumb-placeholder&quot;&gt;✦&lt;/div&gt;'"></div>
+                    <div class="detail-history-body">
+                        <div class="detail-history-date">2026-09-05</div>
+                        <div class="detail-history-title">한산 소곡주 축제 2회차 공연 | 야외 매직버블쇼</div>
+                        <div class="detail-history-loc">📍 한산 소곡주 축제</div>
+                    </div></div>
+                <div class="detail-history-card">
+                    <div class="detail-history-thumb"><img alt="" src="/assets/images/generated/62a29831a1a08b1f.jpg" onerror="this.parentNode.innerHTML='&lt;div class=&quot;detail-history-thumb-placeholder&quot;&gt;✦&lt;/div&gt;'"></div>
+                    <div class="detail-history-body">
+                        <div class="detail-history-date">2026-04-30</div>
+                        <div class="detail-history-title">아이들의 꿈도 방울방울</div>
+                        <div class="detail-history-loc">📍 수원 아이나무 어린이집</div>
+                    </div></div>
+            </div>
+            </section>
+
+            <!-- CTA Section -->
+            <div class="detail-cta-section">
+                <p>이 공연에 관심이 있으신가요? 지금 바로 문의해 보세요!</p>
+                <a href="/inquiry/?program=%EB%A7%A4%EC%A7%81%EB%B2%84%EB%B8%94%EC%87%BC%20%3C%EB%B2%84%EB%B8%94%EB%B9%84%20%EB%B2%84%EB%B8%94%EB%B6%80%3E" id="detail-inquiry-btn" class="btn-gold" style="font-size:1.05rem; padding:14px 40px;">공연 문의하기</a>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Image Lightbox -->
+    <div class="detail-lightbox" id="detail-lightbox">
+        <button class="detail-lightbox-close" id="detail-lightbox-close">&times;</button>
+        <img src="" alt="확대 이미지" id="detail-lightbox-img">
+    </div>
+
+    <!-- INTEGRATED FOOTER -->
+    <footer></footer>
+
+    <!-- Firebase SDK Compat -->
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-auth-compat.js"></script>
+    <script src="/assets/js/firebase-config.js"></script>
+    <script src="/assets/js/firebase.js"></script>
+    <!-- Global Javascript -->
+    <script src="/assets/js/program-render.js"></script>
+    <script src="/assets/js/main.js"></script>
+    <!-- Naver Analytics -->
+    <script type="text/javascript" src="//wcs.pstatic.net/wcslog.js"></script>
+    <script type="text/javascript">
+        if (!wcs_add) var wcs_add = {};
+        wcs_add["wa"] = "250747e68bb3700";
+        if (window.wcs) {
+            wcs_do();
+        }
+    </script>
+</body>
+
+</html>
