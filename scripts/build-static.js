@@ -11,6 +11,7 @@
  *  - program/{id}/index.html     : 프로그램 상세 페이지 (scripts/templates/program-detail.html)
  *  - program-detail/index.html   : 예전 주소(?id=) 호환용 — 빌드된 프로그램은 새 주소로 이동, 새로 등록된 프로그램은 JS로 표시
  *  - history/index.html          : 공연 히스토리 카드·페이지 버튼
+ *  - 모든 페이지의 <header>·<footer> : partials/header.html·footer.html 내용을 직접 넣음
  *  - assets/images/generated/    : Firestore에 base64로 저장된 이미지를 파일로 꺼낸 것
  */
 
@@ -97,6 +98,43 @@ function injectBlock(html, name, content) {
     const re = new RegExp(`(<!-- build:${name} -->)[\\s\\S]*?(<!-- /build:${name} -->)`);
     if (!re.test(html)) throw new Error(`마커를 찾을 수 없습니다: build:${name}`);
     return html.replace(re, (_, a, b) => a + content + b);
+}
+
+/* ---------- 헤더·푸터 (partials/*.html 을 각 페이지에 직접 넣는다) ---------- */
+// 페이지 → 활성 메뉴 (main.js highlightActiveNav 와 같은 규칙. 시즌 페이지·상세 페이지는 JS가 처리)
+const PARTIAL_PAGES = {
+    'index.html': 'index',
+    'about/index.html': 'about',
+    'program/index.html': 'program',
+    'history/index.html': 'history',
+    'inquiry/index.html': 'inquiry',
+    'admin/index.html': 'admin',
+    'christmas/index.html': ''
+};
+
+function indent(text, spaces) {
+    const pad = ' '.repeat(spaces);
+    return text.replace(/\r\n/g, '\n').trim().split('\n').map(l => (l ? pad + l : l)).join('\n');
+}
+
+function inlinePartials(html, activePage) {
+    let header = read('partials/header.html');
+    if (activePage) {
+        header = header.replace(`data-page="${activePage}">`, `data-page="${activePage}" class="active">`);
+    }
+    const footer = read('partials/footer.html');
+    return html
+        .replace(/(<header\b[^>]*>)[\s\S]*?(<\/header>)/, (_, a, b) => `${a}\n${indent(header, 8)}\n    ${b}`)
+        .replace(/(<footer\b[^>]*>)[\s\S]*?(<\/footer>)/, (m, a, b) => {
+            const pad = (/\n( *)<footer\b/.exec(html) || [, '    '])[1];
+            return `${a}\n${indent(footer, pad.length + 4)}\n${pad}${b}`;
+        });
+}
+
+function buildPartials() {
+    for (const [rel, active] of Object.entries(PARTIAL_PAGES)) {
+        write(rel, inlinePartials(read(rel), active));
+    }
 }
 
 function fillTemplate(tpl, values) {
@@ -217,7 +255,7 @@ function buildProgramDetails(programs, history) {
             HISTORY_CARDS: historyCards,
             INQUIRY_HREF: `/inquiry/?program=${R.esc(encodeURIComponent(prog.title))}`
         });
-        write(`program/${prog.id}/index.html`, html);
+        write(`program/${prog.id}/index.html`, inlinePartials(html, ''));
     }
 
     // 예전 주소(/program-detail/?id=...) 호환 페이지
@@ -231,7 +269,7 @@ function buildProgramDetails(programs, history) {
             if (id && built.indexOf(id) !== -1) location.replace('/program/' + encodeURIComponent(id) + '/' + location.hash);
         })();
     </script>`;
-    write('program-detail/index.html', fillTemplate(tpl, {
+    write('program-detail/index.html', inlinePartials(fillTemplate(tpl, {
         TITLE: '인생마술 | 프로그램 상세',
         DESC: '인생마술 공연 프로그램 상세 정보',
         URL: `${SITE}/program-detail/`,
@@ -251,7 +289,7 @@ function buildProgramDetails(programs, history) {
         HISTORY_ATTR: '',
         HISTORY_CARDS: '\n                    <div class="detail-empty-state">관련 공연 기록을 불러오는 중...</div>\n                ',
         INQUIRY_HREF: '/inquiry/'
-    }));
+    }), ''));
 }
 
 function buildHistory(history) {
@@ -300,6 +338,7 @@ function buildHistory(history) {
         }
     }
 
+    buildPartials();
     buildProgramList(programs);
     buildProgramDetails(programs, history);
     buildHistory(history);

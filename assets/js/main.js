@@ -183,10 +183,10 @@ document.addEventListener('DOMContentLoaded', async () => {
         const headerEl = document.querySelector('header');
         const footerEls = document.querySelectorAll('footer');
 
-        // 1. Load Header
+        // 1. Load Header (빌드 스크립트가 HTML에 미리 넣어 두었으면 그대로 쓴다)
         if (headerEl) {
-            let loaded = false;
-            try {
+            let loaded = !!headerEl.querySelector('.nav-container');
+            if (!loaded) try {
                 const response = await fetch('/partials/header.html');
                 if (response.ok) {
                     headerEl.innerHTML = await response.text();
@@ -219,8 +219,8 @@ document.addEventListener('DOMContentLoaded', async () => {
             initHeaderInteractions();
         }
 
-        // 2. Load Footer
-        if (footerEls.length > 0) {
+        // 2. Load Footer (빌드 스크립트가 HTML에 미리 넣어 두었으면 그대로 쓴다)
+        if (footerEls.length > 0 && Array.from(footerEls).some(f => !f.querySelector('.footer-container'))) {
             let footerContent = '';
             try {
                 const response = await fetch('/partials/footer.html');
