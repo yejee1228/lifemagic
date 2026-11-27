@@ -12,6 +12,7 @@
  *  - program-detail/index.html   : 예전 주소(?id=) 호환용 — 빌드된 프로그램은 새 주소로 이동, 새로 등록된 프로그램은 JS로 표시
  *  - history/index.html          : 공연 히스토리 카드·페이지 버튼
  *  - 모든 페이지의 <header>·<footer> : partials/header.html·footer.html 내용을 직접 넣음
+ *  - sitemap.xml                 : 상세 페이지 포함, lastmod 는 Firestore 수정일·파일 커밋일 기준
  *  - assets/images/generated/    : Firestore에 base64로 저장된 이미지를 파일로 꺼낸 것
  */
 
@@ -316,6 +317,52 @@ function buildHistory(history) {
     write('history/index.html', html);
 }
 
+/* ---------- sitemap.xml ---------- */
+const { execSync } = require('child_process');
+
+// 파일의 마지막 커밋 날짜 (커밋 전이거나 git 이 없으면 오늘)
+function gitDate(rel) {
+    try {
+        const out = execSync(`git log -1 --format=%cI -- "${rel}"`, { cwd: ROOT, encoding: 'utf8' }).trim();
+        if (out) return out.slice(0, 10);
+    } catch (e) { }
+    return today();
+}
+const today = () => new Date().toLocaleDateString('sv-SE', { timeZone: 'Asia/Seoul' });
+const maxDate = (...dates) => dates.filter(Boolean).map(d => String(d).slice(0, 10)).sort().pop();
+
+function buildSitemap(programs, rawHistory) {
+    const progUpdated = maxDate(...programs.map(p => p._updateTime));
+    const histUpdated = maxDate(...rawHistory.map(p => p._updateTime));
+    const pages = [
+        { loc: '/', file: 'index.html', changefreq: 'weekly', priority: '1.0' },
+        { loc: '/about/', file: 'about/index.html', changefreq: 'monthly', priority: '0.8' },
+        { loc: '/history/', file: 'history/index.html', changefreq: 'weekly', priority: '0.8', data: histUpdated },
+        { loc: '/program/', file: 'program/index.html', changefreq: 'monthly', priority: '0.9', data: progUpdated },
+        ...programs.map(p => ({
+            loc: R.programPath(p), file: `program/${p.id}/index.html`,
+            changefreq: 'monthly', priority: '0.8', data: p._updateTime, dataOnly: true
+        })),
+        { loc: '/christmas/', file: 'christmas/index.html', changefreq: 'weekly', priority: '0.8' },
+        { loc: '/inquiry/', file: 'inquiry/index.html', changefreq: 'monthly', priority: '0.7' }
+    ];
+    const urls = pages.map(p => {
+        // 상세 페이지는 Firestore 수정일, 나머지는 파일 커밋일과 데이터 수정일 중 최근 값
+        const lastmod = p.dataOnly ? String(p.data).slice(0, 10) : maxDate(gitDate(p.file), p.data);
+        return `  <url>
+    <loc>${SITE}${p.loc}</loc>
+    <lastmod>${lastmod}</lastmod>
+    <changefreq>${p.changefreq}</changefreq>
+    <priority>${p.priority}</priority>
+  </url>`;
+    });
+    write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${urls.join('\n')}
+</urlset>
+`);
+}
+
 /* ==========================================================================
    Main
    ========================================================================== */
@@ -342,6 +389,7 @@ function buildHistory(history) {
     buildProgramList(programs);
     buildProgramDetails(programs, history);
     buildHistory(history);
+    buildSitemap(programs, rawHistory);
 
     console.log(written.length ? `변경된 파일 ${written.length}개:\n  ${written.join('\n  ')}` : '변경 사항 없음');
 })().catch(err => {

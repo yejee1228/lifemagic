@@ -27,7 +27,7 @@
     /* ---------- 프로그램 목록 카드 ---------- */
     function programCardHtml(prog) {
         const imgSrc = (prog.images && prog.images.length > 0) ? prog.images[0] : DEFAULT_PROGRAM_IMAGE;
-        return `<div class="tilt-card-container" data-href="${programPath(prog)}">
+        return `<a class="tilt-card-container" href="${programPath(prog)}">
             <div class="tilt-card glass-panel js-tilt" style="cursor:pointer;">
                 <img class="card-bg-img" src="${esc(imgSrc)}" alt="${esc(prog.title)}">
                 <div class="card-pattern-overlay" style="background-color: rgba(138, 43, 226, 0.05);"></div>
@@ -37,7 +37,7 @@
                     <p class="card-desc">${esc(prog.shortDesc || '')}</p>
                 </div>
             </div>
-        </div>`;
+        </a>`;
     }
 
     /* ---------- 히스토리 게시판 카드 (안쪽 HTML) ---------- */

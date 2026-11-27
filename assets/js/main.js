@@ -1941,13 +1941,10 @@ document.addEventListener('DOMContentLoaded', async () => {
     }
 
     function buildProgramCard(prog) {
+        // 카드 전체가 <a href="/program/{id}/"> 링크 (검색엔진·AI가 상세 페이지를 따라갈 수 있게)
         const tmp = document.createElement('div');
         tmp.innerHTML = ProgramRender.programCardHtml(prog);
-        const container = tmp.firstElementChild;
-        container.addEventListener('click', () => {
-            window.location.href = container.dataset.href;
-        });
-        return container;
+        return tmp.firstElementChild;
     }
 
     async function renderProgramGrids() {
