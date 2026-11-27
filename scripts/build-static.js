@@ -12,6 +12,8 @@
  *  - program-detail/index.html   : 예전 주소(?id=) 호환용 — 빌드된 프로그램은 새 주소로 이동, 새로 등록된 프로그램은 JS로 표시
  *  - history/index.html          : 공연 히스토리 카드·페이지 버튼
  *  - 모든 페이지의 <header>·<footer> : partials/header.html·footer.html 내용을 직접 넣음
+ *  - JSON-LD 구조화 데이터       : 홈·회사소개·프로그램 목록·상세 (회사, 대표 이은재, 프로그램 정보)
+ *  - llms.txt                    : AI용 사이트 요약 (회사·대표·프로그램·최근 실적)
  *  - sitemap.xml                 : 상세 페이지 포함, lastmod 는 Firestore 수정일·파일 커밋일 기준
  *  - assets/images/generated/    : Firestore에 base64로 저장된 이미지를 파일로 꺼낸 것
  */
@@ -163,7 +165,8 @@ function materializeImage(src) {
 }
 
 const absUrl = (p) => (/^https?:\/\//.test(p) ? p : SITE + (p.startsWith('/') ? p : '/' + p));
-const stripTags = (s) => String(s || '').replace(/<[^>]*>/g, '');
+// 진짜 HTML 태그(<b>, </a> 등 영문 태그)만 지운다. 공연 부제 <무지개 빛 마술> 같은 글자는 남긴다.
+const stripTags = (s) => String(s || '').replace(/<\/?[a-zA-Z][^>]*>/g, '');
 
 /* ==========================================================================
    Data
@@ -239,6 +242,7 @@ function buildProgramDetails(programs, history) {
             URL: url,
             OG_IMAGE: images.length ? R.esc(absUrl(images[0])) : `${SITE}/assets/images/logo.png`,
             HEAD_EXTRA: '',
+            JSONLD: programDetailJsonLd(prog),
             MAIN_ATTR: ` data-program-id="${R.esc(prog.id)}"`,
             HERO_IMG: R.esc(images[0] || '/assets/images/program/program1-1.jpg'),
             HERO_ALT: images.length ? R.esc(prog.title) : '',
@@ -276,6 +280,7 @@ function buildProgramDetails(programs, history) {
         URL: `${SITE}/program-detail/`,
         OG_IMAGE: `${SITE}/assets/images/logo.png`,
         HEAD_EXTRA: redirect,
+        JSONLD: '',
         MAIN_ATTR: '',
         HERO_IMG: '/assets/images/program/program1-1.jpg',
         HERO_ALT: '',
@@ -315,6 +320,194 @@ function buildHistory(history) {
     }
     html = injectBlock(html, 'history-pagination', pager);
     write('history/index.html', html);
+}
+
+/* ---------- 회사·대표 정보 (구조화 데이터·llms.txt 공통) ---------- */
+// about/index.html, partials/footer.html 의 내용과 같게 유지할 것
+const BIZ = {
+    name: '인생마술',
+    alternateName: ['Insaeng Masul', 'Life Magic', 'LIFE MAGIC'],
+    description: '이은재 마술사가 이끄는 가족·어린이 마술 공연 브랜드. 어린이 마술쇼, 극장 가족 공연, 크리스마스 시즌 공연, 버스킹·축제, 기업·기관 행사 맞춤형 마술 프로그램을 제공합니다.',
+    telephone: '010-4370-4623',
+    taxID: '305-37-51109',
+    foundingDate: '2018',
+    areaServed: ['서울특별시', '경기도', '인천광역시'],
+    sameAs: ['https://www.instagram.com/life___magic/', 'https://blog.naver.com/art4623', 'http://pf.kakao.com/_AZExhG']
+};
+const FOUNDER = {
+    name: '이은재',
+    jobTitle: '인생마술 대표 · 대표 마술사',
+    careerStartYear: 2008,
+    education: '동아인재대학교 마술학과 졸업',
+    highlights: [
+        '〈반짝반짝 빛나는 마술사의 방〉 전국 투어 (2023~현재)',
+        '전국 기관 방문공연·축제·행사 다수',
+        '넷플릭스 〈안나라수마나라〉, KBS 생생정보 등 방송 출연',
+        '영국 에든버러 프린지 페스티벌, 춘천마임축제 참여',
+        '용인·고양·한강 거리 아티스트',
+        '마술 지도, 초중고 직업 특강 다수'
+    ]
+};
+const ORG_ID = `${SITE}/#organization`;
+const PERSON_ID = `${SITE}/about/#lee-eunjae`;
+
+function personNode() {
+    return {
+        '@type': 'Person',
+        '@id': PERSON_ID,
+        name: FOUNDER.name,
+        jobTitle: FOUNDER.jobTitle,
+        description: `인생마술 대표 마술사. ${FOUNDER.careerStartYear}년부터 마술 공연 활동. ${FOUNDER.highlights.join(' / ')}`,
+        image: `${SITE}/assets/images/profile.jpg`,
+        url: `${SITE}/about/`,
+        alumniOf: { '@type': 'CollegeOrUniversity', name: '동아인재대학교' },
+        worksFor: { '@id': ORG_ID },
+        knowsAbout: ['마술', '어린이 마술쇼', '가족 마술 공연', 'LED 매직쇼', '샌드아트 마술', '버블쇼', '벌룬쇼']
+    };
+}
+
+function orgNode(programs) {
+    return {
+        '@type': ['Organization', 'ProfessionalService'],
+        '@id': ORG_ID,
+        name: BIZ.name,
+        alternateName: BIZ.alternateName,
+        description: BIZ.description,
+        url: `${SITE}/`,
+        logo: `${SITE}/assets/images/logo.png`,
+        image: `${SITE}/assets/images/logo.png`,
+        telephone: BIZ.telephone,
+        taxID: BIZ.taxID,
+        foundingDate: BIZ.foundingDate,
+        areaServed: BIZ.areaServed,
+        sameAs: BIZ.sameAs,
+        founder: { '@id': PERSON_ID },
+        employee: { '@id': PERSON_ID },
+        contactPoint: { '@type': 'ContactPoint', telephone: BIZ.telephone, contactType: '예약 및 문의', url: `${SITE}/inquiry/` },
+        hasOfferCatalog: {
+            '@type': 'OfferCatalog',
+            name: '인생마술 공연 프로그램',
+            url: `${SITE}/program/`,
+            itemListElement: CATEGORY_ORDER
+                .filter(cat => programs.some(p => p.category === cat))
+                .map(cat => ({
+                    '@type': 'OfferCatalog',
+                    name: CATEGORY_LABELS[cat],
+                    itemListElement: programs.filter(p => p.category === cat).map(p => ({
+                        '@type': 'Offer',
+                        itemOffered: { '@type': 'Service', name: p.title, url: `${SITE}${R.programPath(p)}` }
+                    }))
+                }))
+        }
+    };
+}
+
+function serviceNode(prog) {
+    const url = `${SITE}${R.programPath(prog)}`;
+    const node = {
+        '@type': 'Service',
+        '@id': `${url}#service`,
+        name: prog.title,
+        serviceType: '마술 공연',
+        category: CATEGORY_LABELS[prog.category] || prog.category,
+        description: prog.shortDesc || undefined,
+        url,
+        provider: { '@id': ORG_ID },
+        performer: { '@id': PERSON_ID },
+        areaServed: BIZ.areaServed
+    };
+    if (prog.images && prog.images.length) node.image = prog.images.map(absUrl);
+    return node;
+}
+
+function jsonLdScript(graph) {
+    const json = JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }, null, 2)
+        .replace(/</g, '\\u003c'); // 제목의 <…> 가 </script> 로 읽히지 않게
+    return `\n    <script type="application/ld+json">\n${indent(json, 4)}\n    </script>\n    `;
+}
+
+function breadcrumb(items) {
+    return {
+        '@type': 'BreadcrumbList',
+        itemListElement: items.map(([name, url], i) => ({ '@type': 'ListItem', position: i + 1, name, item: url }))
+    };
+}
+
+function buildJsonLd(programs) {
+    const website = { '@type': 'WebSite', '@id': `${SITE}/#website`, url: `${SITE}/`, name: BIZ.name, inLanguage: 'ko-KR', publisher: { '@id': ORG_ID } };
+
+    write('index.html', injectBlock(read('index.html'), 'jsonld', jsonLdScript([orgNode(programs), personNode(), website])));
+
+    write('about/index.html', injectBlock(read('about/index.html'), 'jsonld', jsonLdScript([
+        { '@type': 'AboutPage', '@id': `${SITE}/about/`, url: `${SITE}/about/`, name: '인생마술 회사 소개', about: { '@id': ORG_ID }, mainEntity: { '@id': PERSON_ID }, isPartOf: { '@id': `${SITE}/#website` } },
+        personNode(),
+        { '@type': ['Organization', 'ProfessionalService'], '@id': ORG_ID, name: BIZ.name, url: `${SITE}/`, founder: { '@id': PERSON_ID }, foundingDate: BIZ.foundingDate },
+        breadcrumb([['홈', `${SITE}/`], ['회사소개', `${SITE}/about/`]])
+    ])));
+
+    write('program/index.html', injectBlock(read('program/index.html'), 'jsonld', jsonLdScript([
+        {
+            '@type': 'CollectionPage', '@id': `${SITE}/program/`, url: `${SITE}/program/`, name: '인생마술 공연 프로그램',
+            isPartOf: { '@id': `${SITE}/#website` }, about: { '@id': ORG_ID },
+            mainEntity: {
+                '@type': 'ItemList',
+                itemListElement: programs.map((p, i) => ({ '@type': 'ListItem', position: i + 1, name: p.title, url: `${SITE}${R.programPath(p)}` }))
+            }
+        },
+        breadcrumb([['홈', `${SITE}/`], ['프로그램', `${SITE}/program/`]])
+    ])));
+}
+
+function programDetailJsonLd(prog) {
+    const url = `${SITE}${R.programPath(prog)}`;
+    return jsonLdScript([
+        serviceNode(prog),
+        { '@type': ['Organization', 'ProfessionalService'], '@id': ORG_ID, name: BIZ.name, url: `${SITE}/`, telephone: BIZ.telephone, founder: { '@id': PERSON_ID } },
+        { '@type': 'Person', '@id': PERSON_ID, name: FOUNDER.name, jobTitle: FOUNDER.jobTitle, url: `${SITE}/about/` },
+        breadcrumb([['홈', `${SITE}/`], ['프로그램', `${SITE}/program/`], [prog.title, url]])
+    ]).replace(/^\n/, '').replace(/\n    $/, '');
+}
+
+/* ---------- llms.txt ---------- */
+function buildLlmsTxt(programs, history) {
+    const plain = (s) => stripTags(String(s || '').replace(/&nbsp;/g, ' ')).replace(/\s+/g, ' ').trim();
+    const lines = [];
+    lines.push(`# ${BIZ.name} (Insaeng Masul · Life Magic)`, '');
+    lines.push(`> ${BIZ.description}`, '');
+    lines.push('## 기본 정보', '');
+    lines.push(`- 상호: ${BIZ.name}`);
+    lines.push(`- 대표: ${FOUNDER.name} (대표 마술사, ${FOUNDER.careerStartYear}년부터 마술 활동)`);
+    lines.push(`- 설립: ${BIZ.foundingDate}년`);
+    lines.push(`- 사업자등록번호: ${BIZ.taxID}`);
+    lines.push(`- 전화: ${BIZ.telephone}`);
+    lines.push(`- 주요 활동 지역: 서울·경기·인천 중심, 전국 출장 공연`);
+    lines.push(`- 공연 문의: ${SITE}/inquiry/`);
+    lines.push(`- 인스타그램: ${BIZ.sameAs[0]}`);
+    lines.push(`- 네이버 블로그: ${BIZ.sameAs[1]}`);
+    lines.push(`- 카카오톡 채널: ${BIZ.sameAs[2]}`, '');
+    lines.push(`## 대표 마술사 ${FOUNDER.name}`, '');
+    lines.push(`- ${FOUNDER.education}`);
+    FOUNDER.highlights.forEach(h => lines.push(`- ${h}`));
+    lines.push(`- 자세히: ${SITE}/about/`, '');
+    lines.push('## 공연 프로그램', '');
+    for (const cat of CATEGORY_ORDER) {
+        const items = programs.filter(p => p.category === cat);
+        if (!items.length) continue;
+        lines.push(`### ${CATEGORY_LABELS[cat]}`, '');
+        items.forEach(p => lines.push(`- [${plain(p.title)}](${SITE}${R.programPath(p)})${p.shortDesc ? `: ${plain(p.shortDesc)}` : ''}`));
+        lines.push('');
+    }
+    lines.push('## 최근 공연 실적', '');
+    history.slice(0, 10).forEach(p => lines.push(`- ${p.date} · ${plain(p.location)} · ${plain(p.program)} — ${plain(p.title)}`));
+    lines.push(`- 전체 공연 기록: ${SITE}/history/`, '');
+    lines.push('## 주요 페이지', '');
+    lines.push(`- [홈](${SITE}/)`);
+    lines.push(`- [회사소개 · 연혁 · 대표 마술사](${SITE}/about/)`);
+    lines.push(`- [공연 프로그램 전체](${SITE}/program/)`);
+    lines.push(`- [공연 히스토리](${SITE}/history/)`);
+    lines.push(`- [크리스마스 시즌 공연](${SITE}/christmas/)`);
+    lines.push(`- [공연 문의·견적](${SITE}/inquiry/)`, '');
+    write('llms.txt', lines.join('\n'));
 }
 
 /* ---------- sitemap.xml ---------- */
@@ -389,6 +582,8 @@ ${urls.join('\n')}
     buildProgramList(programs);
     buildProgramDetails(programs, history);
     buildHistory(history);
+    buildJsonLd(programs);
+    buildLlmsTxt(programs, history);
     buildSitemap(programs, rawHistory);
 
     console.log(written.length ? `변경된 파일 ${written.length}개:\n  ${written.join('\n  ')}` : '변경 사항 없음');

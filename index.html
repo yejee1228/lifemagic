@@ -21,27 +21,279 @@
     <!-- SEO: Canonical -->
     <link rel="canonical" href="https://www.lifemagic.art/">
     <!-- SEO: JSON-LD Structured Data -->
+    <!-- build:jsonld -->
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
-      "@type": "ProfessionalService",
-      "name": "인생마술",
-      "description": "이은재 마술사의 전문 마술 공연단 인생마술. 어린이 마술쇼, 극장 가족 공연, 기업 행사, 버스킹까지 서울·수도권 중심 맞춤형 마술 프로그램.",
-      "url": "https://www.lifemagic.art/",
-      "telephone": "010-4370-4623",
-      "image": "https://www.lifemagic.art/assets/images/logo.png",
-      "areaServed": ["서울특별시", "경기도", "인천광역시"],
-      "sameAs": [
-        "https://www.instagram.com/life___magic/",
-        "https://blog.naver.com/art4623"
-      ],
-      "contactPoint": {
-        "@type": "ContactPoint",
-        "telephone": "010-4370-4623",
-        "contactType": "예약 및 문의"
-      }
+      "@graph": [
+        {
+          "@type": [
+            "Organization",
+            "ProfessionalService"
+          ],
+          "@id": "https://www.lifemagic.art/#organization",
+          "name": "인생마술",
+          "alternateName": [
+            "Insaeng Masul",
+            "Life Magic",
+            "LIFE MAGIC"
+          ],
+          "description": "이은재 마술사가 이끄는 가족·어린이 마술 공연 브랜드. 어린이 마술쇼, 극장 가족 공연, 크리스마스 시즌 공연, 버스킹·축제, 기업·기관 행사 맞춤형 마술 프로그램을 제공합니다.",
+          "url": "https://www.lifemagic.art/",
+          "logo": "https://www.lifemagic.art/assets/images/logo.png",
+          "image": "https://www.lifemagic.art/assets/images/logo.png",
+          "telephone": "010-4370-4623",
+          "taxID": "305-37-51109",
+          "foundingDate": "2018",
+          "areaServed": [
+            "서울특별시",
+            "경기도",
+            "인천광역시"
+          ],
+          "sameAs": [
+            "https://www.instagram.com/life___magic/",
+            "https://blog.naver.com/art4623",
+            "http://pf.kakao.com/_AZExhG"
+          ],
+          "founder": {
+            "@id": "https://www.lifemagic.art/about/#lee-eunjae"
+          },
+          "employee": {
+            "@id": "https://www.lifemagic.art/about/#lee-eunjae"
+          },
+          "contactPoint": {
+            "@type": "ContactPoint",
+            "telephone": "010-4370-4623",
+            "contactType": "예약 및 문의",
+            "url": "https://www.lifemagic.art/inquiry/"
+          },
+          "hasOfferCatalog": {
+            "@type": "OfferCatalog",
+            "name": "인생마술 공연 프로그램",
+            "url": "https://www.lifemagic.art/program/",
+            "itemListElement": [
+              {
+                "@type": "OfferCatalog",
+                "name": "어린이 프로그램",
+                "itemListElement": [
+                  {
+                    "@type": "Offer",
+                    "itemOffered": {
+                      "@type": "Service",
+                      "name": "매직벌룬쇼 \u003c풍선 가득, 신기함 가득>",
+                      "url": "https://www.lifemagic.art/program/magic-balloon-show/"
+                    }
+                  },
+                  {
+                    "@type": "Offer",
+                    "itemOffered": {
+                      "@type": "Service",
+                      "name": "LED매직쇼 \u003c무지개 빛 마술>",
+                      "url": "https://www.lifemagic.art/program/led-magic-show/"
+                    }
+                  },
+                  {
+                    "@type": "Offer",
+                    "itemOffered": {
+                      "@type": "Service",
+                      "name": "매직버블쇼 \u003c버블비 버블부>",
+                      "url": "https://www.lifemagic.art/program/magic-bubble-show/"
+                    }
+                  },
+                  {
+                    "@type": "Offer",
+                    "itemOffered": {
+                      "@type": "Service",
+                      "name": "매직버블벌룬쇼 \u003cBB 매직 콘서트>",
+                      "url": "https://www.lifemagic.art/program/magic-bubble-balloon-show/"
+                    }
+                  },
+                  {
+                    "@type": "Offer",
+                    "itemOffered": {
+                      "@type": "Service",
+                      "name": "디지털교육마술 \u003c제리 아저씨의 디지털 마법상자>",
+                      "url": "https://www.lifemagic.art/program/59VekGMWbJyFPSpHXabk/"
+                    }
+                  }
+                ]
+              },
+              {
+                "@type": "OfferCatalog",
+                "name": "크리스마스 시즌 공연",
+                "itemListElement": [
+                  {
+                    "@type": "Offer",
+                    "itemOffered": {
+                      "@type": "Service",
+                      "name": "스노우 샌드매직쇼 \u003c하얀 눈의 선물>",
+                      "url": "https://www.lifemagic.art/program/snow-sand-magic-show/"
+                    }
+                  },
+                  {
+                    "@type": "Offer",
+                    "itemOffered": {
+                      "@type": "Service",
+                      "name": "크리스마스 LED매직쇼 \u003c빛나는 매직 크리스마스>",
+                      "url": "https://www.lifemagic.art/program/shining-magic-christmas/"
+                    }
+                  },
+                  {
+                    "@type": "Offer",
+                    "itemOffered": {
+                      "@type": "Service",
+                      "name": "크리스마스 매직벌룬쇼 \u003c매직산타의 선물가방>",
+                      "url": "https://www.lifemagic.art/program/magic-santa-gift-bag/"
+                    }
+                  },
+                  {
+                    "@type": "Offer",
+                    "itemOffered": {
+                      "@type": "Service",
+                      "name": "스토리매직쇼 \u003c제리아저씨의 화이트 매직 크리스마스>",
+                      "url": "https://www.lifemagic.art/program/white-magic-christmas/"
+                    }
+                  }
+                ]
+              },
+              {
+                "@type": "OfferCatalog",
+                "name": "극장 프로그램",
+                "itemListElement": [
+                  {
+                    "@type": "Offer",
+                    "itemOffered": {
+                      "@type": "Service",
+                      "name": "빛과 그림자, LED 마술쇼 \u003c반짝반짝 빛나는 마술사의 방>",
+                      "url": "https://www.lifemagic.art/program/magicians-room/"
+                    }
+                  },
+                  {
+                    "@type": "Offer",
+                    "itemOffered": {
+                      "@type": "Service",
+                      "name": "신비한 샌드매직쇼 \u003c사라진 모래상자>",
+                      "url": "https://www.lifemagic.art/program/magicians-room-christmas/"
+                    }
+                  }
+                ]
+              },
+              {
+                "@type": "OfferCatalog",
+                "name": "행사 / 버스킹 프로그램",
+                "itemListElement": [
+                  {
+                    "@type": "Offer",
+                    "itemOffered": {
+                      "@type": "Service",
+                      "name": "안녕, 낯선이 (Hello Stranger)",
+                      "url": "https://www.lifemagic.art/program/hello-stranger/"
+                    }
+                  },
+                  {
+                    "@type": "Offer",
+                    "itemOffered": {
+                      "@type": "Service",
+                      "name": "당신에게로 온 편지 (Hello Postman)",
+                      "url": "https://www.lifemagic.art/program/delivered-show/"
+                    }
+                  }
+                ]
+              },
+              {
+                "@type": "OfferCatalog",
+                "name": "기업 / 기관 프로그램",
+                "itemListElement": [
+                  {
+                    "@type": "Offer",
+                    "itemOffered": {
+                      "@type": "Service",
+                      "name": "패밀리 매직 페스티벌",
+                      "url": "https://www.lifemagic.art/program/family-magic-festival/"
+                    }
+                  }
+                ]
+              },
+              {
+                "@type": "OfferCatalog",
+                "name": "부가 프로그램",
+                "itemListElement": [
+                  {
+                    "@type": "Offer",
+                    "itemOffered": {
+                      "@type": "Service",
+                      "name": "버블 체험",
+                      "url": "https://www.lifemagic.art/program/bubble-experience/"
+                    }
+                  },
+                  {
+                    "@type": "Offer",
+                    "itemOffered": {
+                      "@type": "Service",
+                      "name": "마술 강의",
+                      "url": "https://www.lifemagic.art/program/magic-lecture/"
+                    }
+                  },
+                  {
+                    "@type": "Offer",
+                    "itemOffered": {
+                      "@type": "Service",
+                      "name": "직업 강의",
+                      "url": "https://www.lifemagic.art/program/career-lecture/"
+                    }
+                  },
+                  {
+                    "@type": "Offer",
+                    "itemOffered": {
+                      "@type": "Service",
+                      "name": "장비 렌탈",
+                      "url": "https://www.lifemagic.art/program/equipment-rental/"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "@type": "Person",
+          "@id": "https://www.lifemagic.art/about/#lee-eunjae",
+          "name": "이은재",
+          "jobTitle": "인생마술 대표 · 대표 마술사",
+          "description": "인생마술 대표 마술사. 2008년부터 마술 공연 활동. 〈반짝반짝 빛나는 마술사의 방〉 전국 투어 (2023~현재) / 전국 기관 방문공연·축제·행사 다수 / 넷플릭스 〈안나라수마나라〉, KBS 생생정보 등 방송 출연 / 영국 에든버러 프린지 페스티벌, 춘천마임축제 참여 / 용인·고양·한강 거리 아티스트 / 마술 지도, 초중고 직업 특강 다수",
+          "image": "https://www.lifemagic.art/assets/images/profile.jpg",
+          "url": "https://www.lifemagic.art/about/",
+          "alumniOf": {
+            "@type": "CollegeOrUniversity",
+            "name": "동아인재대학교"
+          },
+          "worksFor": {
+            "@id": "https://www.lifemagic.art/#organization"
+          },
+          "knowsAbout": [
+            "마술",
+            "어린이 마술쇼",
+            "가족 마술 공연",
+            "LED 매직쇼",
+            "샌드아트 마술",
+            "버블쇼",
+            "벌룬쇼"
+          ]
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://www.lifemagic.art/#website",
+          "url": "https://www.lifemagic.art/",
+          "name": "인생마술",
+          "inLanguage": "ko-KR",
+          "publisher": {
+            "@id": "https://www.lifemagic.art/#organization"
+          }
+        }
+      ]
     }
     </script>
+    <!-- /build:jsonld -->
     <link rel="icon" type="image/png" href="/assets/images/favicon.png">
     <link rel="stylesheet" href="/assets/css/style.css">
 </head>
